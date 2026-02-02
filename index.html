@@ -182,13 +182,15 @@
     <div class="hint" id="hint">“No” seems a bit shy 😈</div>
 
     <section class="result" id="result">
-      <h2>YAY! 🎉</h2>
-      <img
-        class="fireworks"
-        src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif"
-        alt="Fireworks"
-      />
-    </section>
+  <h2>YAY! 🎉</h2>
+  <img
+    class="fireworks"
+    id="resultImage"
+    src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif"
+    alt="Celebration"
+  />
+</section>
+
   </main>
 
   <script>
@@ -291,12 +293,22 @@
 
     /* ---------- YES CLICK ---------- */
     yesBtn.addEventListener("click", () => {
-      zone.style.display = "none";
-      hint.style.display = "none";     // HIDE THE HINT
-      result.style.display = "block";
-      resizeConfettiCanvas();
-      fullScreenConfetti();
-    });
+  zone.style.display = "none";
+  hint.style.display = "none";
+  result.style.display = "block";
+
+  const img = document.getElementById("resultImage");
+
+  // change to cute kissing kitties after a tiny delay
+  setTimeout(() => {
+    img.src = "https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif";
+    img.alt = "Cute kitty kiss";
+  }, 400);
+
+  resizeConfettiCanvas();
+  fullScreenConfetti();
+});
+
   </script>
 </body>
 </html>
